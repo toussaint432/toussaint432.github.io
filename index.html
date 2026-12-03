@@ -6,33 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Toussaint GOMIS — Ingénieur en Systèmes d'Information</title>
 <meta content="Toussaint GOMIS, ingénieur en systèmes d'information à Dakar : full-stack, microservices, DevSecOps, data et IA." name="description"/>
-
-<!-- Open Graph / Facebook / Instagram / TikTok -->
-<meta property="og:type" content="website"/>
-<meta property="og:url" content="https://toussaint432.github.io/"/>
-<meta property="og:title" content="Toussaint GOMIS — Ingénieur SI · Dakar 🇸🇳"/>
-<meta property="og:description" content="Portfolio 3D interactif — Full-Stack · DevSecOps · Data · Dakar. Découvrez Sen Jiwu, mon projet de traçabilité agricole à l'ISRA/CNRA de Bambey."/>
-<meta property="og:image" content="https://toussaint432.github.io/toussaint-portrait.jpg"/>
-<meta property="og:image:width" content="800"/>
-<meta property="og:image:height" content="800"/>
-<meta property="og:locale" content="fr_SN"/>
-<meta property="og:site_name" content="Toussaint GOMIS · Portfolio"/>
-
-<!-- Twitter / X Card -->
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:url" content="https://toussaint432.github.io/"/>
-<meta name="twitter:title" content="Toussaint GOMIS — Ingénieur SI · Dakar 🇸🇳"/>
-<meta name="twitter:description" content="Portfolio 3D interactif — Full-Stack · DevSecOps · Data · Dakar."/>
-<meta name="twitter:image" content="https://toussaint432.github.io/toussaint-portrait.jpg"/>
-
-<!-- Favicon TG -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-<link rel="alternate icon" href="favicon.svg"/>
-<meta name="theme-color" content="#0D1117"/>
-
-<!-- Perf -->
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
 </head>
@@ -307,8 +281,40 @@
 <header class="sec-head reveal">
 <p class="mono path" data-i18n="t111">~/projets $ <b>ls -la</b></p>
 <h2 data-i18n="t112">Liggéey <span class="muted">— le travail</span></h2>
-<p class="lead" data-i18n="t113">Six autres projets, de la pipeline sécurisée à l'objet connecté.</p>
+<p class="lead" data-i18n="t113">Sept autres projets, de la pipeline sécurisée au LLM en wolof.</p>
 </header>
+
+<!-- ===== WOLOF QA — projet AI vedette ===== -->
+<article class="card reveal wolof-card" style="margin-bottom:2rem;border:1.5px solid #00D68F33;background:linear-gradient(135deg,#0d1a14 0%,#0D1117 100%);">
+<div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
+  <div style="flex:1;min-width:220px;">
+    <p class="mono k" data-i18n="t332">NLP · Intelligence Artificielle · 🇸🇳 Wolof</p>
+    <h3 style="color:#00D68F;" data-i18n="t333">LLM fine-tuné en langue wolof — Wolof QA</h3>
+    <p data-i18n="t334">Fine-tuning LoRA du modèle Qwen2.5-1.5B-Instruct sur des données AfriQA (config wolof) enrichies de paires questions/réponses créées et vérifiées manuellement. Déployé comme API REST et interface chatbot sur Hugging Face Spaces.</p>
+    <p class="tags" style="margin-top:.75rem;">
+      <span>LoRA Fine-tuning</span>
+      <span>Qwen2.5</span>
+      <span>HuggingFace</span>
+      <span>FastAPI</span>
+      <span>NLP</span>
+      <span>Wolof</span>
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;">
+      <a href="https://huggingface.co/spaces/toussaint432/Toussaint-QR-Wolof" target="_blank" rel="noopener" class="btn" style="font-size:.8rem;padding:.4rem .9rem;" data-i18n="t335">🤖 Démo chatbot</a>
+      <a href="https://toussaint432-wolof-qa-api.hf.space/docs" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:.8rem;padding:.4rem .9rem;" data-i18n="t336">⚡ API Swagger</a>
+      <a href="https://huggingface.co/toussaint432/qwen-wolof-qa-lora" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:.8rem;padding:.4rem .9rem;" data-i18n="t337">🧠 Modèle Hub</a>
+    </div>
+  </div>
+  <div style="min-width:200px;max-width:280px;background:#0a1a10;border:1px solid #00D68F22;border-radius:.75rem;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:1.6;">
+    <p style="color:#00D68F;margin:0 0 .5rem;">$ curl -X POST /chat</p>
+    <p style="color:#FFC83D;margin:0;">{"message": "Naka nga def ?"}</p>
+    <p style="color:#5CE1E6;margin:.4rem 0 0;">→ {"reponse": "Maa ngi fi rekk,</p>
+    <p style="color:#5CE1E6;margin:0;padding-left:.8rem;">jàmm rekk."}</p>
+    <p style="color:#666;margin:.6rem 0 0;font-size:.68rem;">Qwen2.5-1.5B · LoRA · AfriQA</p>
+  </div>
+</div>
+</article>
+
 <article class="pipeline card reveal">
 <div class="pl-text">
 <p class="mono k" data-i18n="t114">DevNest Academy · juillet → septembre 2026</p>

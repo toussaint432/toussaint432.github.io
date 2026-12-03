@@ -31,6 +31,12 @@ const EN = {
   t326: 'Excellence', t327: 'Design Science Research: an artefact designed from field work, then evaluated through functional tests.',
   t330: 'Our university’s namesake: <b>Alioune DIOP</b> (1910 – 1980)',
   t331: 'Born in Saint-Louis, he was a major figure in the emancipation of Black peoples and a tireless promoter of African cultures. He founded the journal <em>Présence Africaine</em> in 1947 and the publishing house of the same name; he organised the first Congress of Black Writers and Artists at the Sorbonne (1956) and, with Léopold Sédar Senghor, the first World Festival of Black Arts (1966). The University of Bambey has borne his name since 2011.',
+  t332: 'NLP · Artificial Intelligence · 🇸🇳 Wolof',
+  t333: 'Fine-tuned LLM in Wolof language — Wolof QA',
+  t334: 'LoRA fine-tuning of the Qwen2.5-1.5B-Instruct model on AfriQA data (Wolof config) enriched with manually created and verified question/answer pairs. Deployed as a REST API and chatbot interface on Hugging Face Spaces.',
+  t335: '🤖 Chatbot demo',
+  t336: '⚡ API Swagger',
+  t337: '🧠 Model Hub',
 
   t001: 'Profile', t002: 'Journey', t006: 'Career',
   t008: '<i></i>Available · Dakar',
