@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Toussaint GOMIS — Ingénieur en Systèmes d'Information</title>
+<meta content="Toussaint GOMIS, ingénieur en systèmes d'information à Dakar : full-stack, microservices, DevSecOps, data et IA." name="description"/>
+
+<!-- Open Graph / Facebook / Instagram / TikTok -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://toussaint432.github.io/"/>
+<meta property="og:title" content="Toussaint GOMIS — Ingénieur SI · Dakar 🇸🇳"/>
+<meta property="og:description" content="Portfolio 3D interactif — Full-Stack · DevSecOps · Data · Dakar. Découvrez Sen Jiwu, mon projet de traçabilité agricole à l'ISRA/CNRA de Bambey."/>
+<meta property="og:image" content="https://toussaint432.github.io/toussaint-portrait.jpg"/>
+<meta property="og:image:width" content="800"/>
+<meta property="og:image:height" content="800"/>
+<meta property="og:locale" content="fr_SN"/>
+<meta property="og:site_name" content="Toussaint GOMIS · Portfolio"/>
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://toussaint432.github.io/"/>
+<meta name="twitter:title" content="Toussaint GOMIS — Ingénieur SI · Dakar 🇸🇳"/>
+<meta name="twitter:description" content="Portfolio 3D interactif — Full-Stack · DevSecOps · Data · Dakar."/>
+<meta name="twitter:image" content="https://toussaint432.github.io/toussaint-portrait.jpg"/>
+
+<!-- Favicon TG -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="alternate icon" href="favicon.svg"/>
+<meta name="theme-color" content="#0D1117"/>
+
+<!-- Perf -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- ============ BOOT ============ -->
+<div aria-hidden="true" id="boot">
+<div class="boot-box">
+<div class="boot-logo"><svg viewbox="0 0 64 64"><use href="#logo"></use></svg></div>
+<pre id="bootLog"></pre>
+<div class="boot-bar"><i id="bootBar"></i></div>
+</div>
+</div>
+<svg height="0" style="position:absolute" width="0">
+<defs>
+<symbol id="logo" viewbox="0 0 64 64">
+<path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="none" stroke="url(#lg)" stroke-width="3"></path>
+<path d="M32 13 48 22v20l-16 9-16-9V22z" fill="none" stroke="#FFC83D" stroke-opacity=".35" stroke-width="1.2"></path>
+<text fill="#EDEFF7" font-family="Syne,sans-serif" font-size="17" font-weight="800" text-anchor="middle" x="32" y="39">TG</text>
+</symbol>
+<lineargradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#00D68F"></stop><stop offset=".5" stop-color="#FFC83D"></stop><stop offset="1" stop-color="#FF6B4A"></stop></lineargradient>
+</defs>
+</svg>
+<!-- ============ 3D WORLD ============ -->
+<canvas id="world"></canvas>
+<div id="labels"></div>
+<div id="vignette"></div>
+<!-- ============ NAV ============ -->
+<header id="nav">
+<a class="brand" href="#hero"><svg viewbox="0 0 64 64"><use href="#logo"></use></svg><span data-i18n="t000">toussaint<b>.dev</b></span></a>
+<nav>
+<a data-i18n="t001" href="#about">Profil</a>
+<a data-i18n="t002" href="#voyage">Voyage</a>
+<a data-i18n="t003" href="#senjiwu">Sen Jiwu</a>
+<a data-i18n="t004" href="#stack">Stack</a>
+<a data-i18n="t005" href="#terminal">Terminal</a>
+<a data-i18n="t006" href="#parcours">Parcours</a>
+<a class="nav-cta" data-i18n="t007" href="#contact">Contact</a>
+</nav>
+<div class="lang-switch" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+<div class="nav-status" data-i18n="t008"><i></i>Disponible · Dakar</div>
+</header>
+<div id="progress"><i></i></div>
+<main>
+<!-- ============ HERO ============ -->
+<section class="scene" data-scene="hero" id="hero">
+<div class="hero-inner">
+<div class="hero-id"><img alt="Toussaint GOMIS" data-i18n-alt="a000" height="64" src="toussaint-portrait.jpg" width="64"/><div><b data-i18n="t009">Toussaint GOMIS</b><span class="mono" data-i18n="t010">Dakar · disponible · <a href="https://github.com/toussaint432">GitHub</a> · <a href="https://www.linkedin.com/in/toussaint-gomis-068097318">LinkedIn</a></span></div></div>
+<p class="mono hero-kicker"><span class="prompt" data-i18n="t011">~/dakar $</span> <span id="tw"></span><span class="caret"></span></p>
+<h1 class="hero-name"><span data-i18n="t012">Toussaint</span><span data-i18n="t013">GOMIS</span></h1>
+<p class="hero-role" data-i18n="t014">Ingénieur en Systèmes d'Information<span class="hero-sub">Développeur full-stack (web &amp; mobile) · DevSecOps · Data Analyst</span></p>
+<p class="hero-pitch" data-i18n="t015">J'architecture des systèmes d'information robustes, sécurisés et pensés pour le terrain africain — <em>de la graine à la donnée</em>, du besoin métier jusqu'au déploiement en production.</p>
+<div class="hero-cta">
+<a class="btn btn-sun" data-i18n="t016" href="#voyage">Commencer le voyage <span>↓</span></a>
+<a class="btn btn-ghost" data-i18n="t017" href="#senjiwu">Voir Sen Jiwu</a>
+</div>
+<ul class="hero-facts">
+<li><b data-i18n="t018">Master SI</b><span data-i18n="t019">UADB · 2026</span></li>
+<li><b data-i18n="t020">Sen Jiwu</b><span data-i18n="t021">plateforme ISRA · 4 microservices</span></li>
+<li><b data-i18n="t022">DevSecOps</b><span data-i18n="t023">DevNest · 12 semaines</span></li>
+</ul>
+</div>
+<a class="scroll-hint" href="#about"><span class="mono" data-i18n="t024">scroll</span><i></i></a>
+</section>
+<!-- ============ ABOUT ============ -->
+<section class="scene" data-scene="about" id="about">
+<div class="panel panel-left reveal">
+<header class="sec-head">
+<p class="mono path" data-i18n="t025">~/toussaint $ <b>cat profil.md</b></p>
+<div class="idcard"><img alt="Portrait de Toussaint GOMIS" data-i18n-alt="a001" height="120" loading="lazy" src="toussaint-portrait.jpg" width="120"/><div><b data-i18n="t026">Toussaint GOMIS</b><span data-i18n="t027">Ingénieur en Systèmes d'Information</span><span class="links"><a class="mono gh" data-i18n="t028" href="https://github.com/toussaint432">GitHub ↗</a><a class="mono gh" data-i18n="t029" href="https://www.linkedin.com/in/toussaint-gomis-068097318">LinkedIn ↗</a></span></div></div>
+<h2 data-i18n="t030">Je suis développeur <span class="grad">full-stack</span>, DevSecOps et Data Analyst.</h2>
+<p class="wolof" data-i18n="t031">« Ma ngi tudd Toussaint » — je m'appelle Toussaint.</p>
+</header>
+<p class="diplomas"><span data-i18n="t032">Master en Systèmes d'Information (SI)</span><span data-i18n="t033">Licence en Développement et Administration d'Applications (D2A)</span></p>
+<p data-i18n="t034">Développeur <strong>full-stack (web &amp; mobile)</strong>, <strong>DevSecOps</strong> et <strong>Data Analyst</strong>, passionné et polyvalent, je conçois et déploie des solutions logicielles complètes, du front-end au back-end en passant par les bases de données. J'intègre les bonnes pratiques de programmation, l'<em>intelligence artificielle</em> et l'<em>analyse de données</em> pour créer des applications performantes, fiables et évolutives.</p>
+<p data-i18n="t035">Curieux et rigoureux, je maîtrise les frameworks modernes et les environnements cloud, ce qui me permet de transformer les besoins métiers en solutions concrètes et innovantes. Je m'intéresse particulièrement à l'<strong>impact socio-économique des technologies</strong> et à l'optimisation des systèmes d'information, avec une vision transversale appliquée à la <strong>santé</strong>, à l'<strong>agriculture</strong> et au <strong>numérique</strong>.</p>
+<p data-i18n="t036">Originaire de <strong>Bignona</strong>, formé à <strong>Bambey</strong>, installé à <strong>Dakar</strong>.</p>
+<div class="quad">
+<div><b data-i18n="t037">Full-Stack</b><span data-i18n="t038">React · Angular · Flutter · Spring Boot · Laravel</span></div>
+<div><b data-i18n="t039">Architecture</b><span data-i18n="t040">Microservices · DDD · Hexagonale · Kafka</span></div>
+<div><b data-i18n="t041">DevSecOps</b><span data-i18n="t042">Jenkins · SonarQube · Trivy · Vault · ZAP</span></div>
+<div><b data-i18n="t043">Data &amp; IA</b><span data-i18n="t044">Machine Learning · Deep Learning · NLP · BI</span></div>
+</div>
+</div>
+</section>
+<!-- ============ VOYAGE (scrollytelling on the 3D map) ============ -->
+<div id="voyage">
+<section class="scene step" data-scene="africa">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t045">voyage <b>01 / 06</b> · yoon wi — le chemin</p>
+<h2 data-i18n="t046">L'Afrique, en relief.</h2>
+<p data-i18n="t047">Chaque pays s'élève de la carte : un continent de plus d'un milliard et demi d'habitants où presque tout reste à numériser — chaînes agricoles, parcours de soins, écoles.</p>
+<p class="hint mono" data-i18n="t048">↳ À l'extrême ouest, un pays s'élève plus haut que les autres.</p>
+</div>
+</section>
+<section class="scene step" data-scene="senegal">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t049">voyage <b>02 / 06</b> · dalal ak jàmm</p>
+<h2 data-i18n="t050">Le Sénégal, pays de la <span class="grad">Teranga</span>.</h2>
+<p data-i18n="t051">Bienvenue sur ma terre. Du fleuve à la Casamance, quatorze régions, des filières agricoles qui nourrissent le pays — et une jeunesse qui code.</p>
+<div class="flag-line"><i></i><i></i><i></i></div>
+</div>
+</section>
+<section class="scene step" data-scene="emblems">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t052">voyage <b>03 / 06</b> · sunu senegaal</p>
+<h2 data-i18n="t053">Le Lion et le Baobab.</h2>
+<p data-i18n="t054">Les deux emblèmes des armoiries du Sénégal. Le <strong>lion</strong>, pour la force et le courage. Le <strong>baobab</strong>, pour l'enracinement et la longévité.</p>
+<p data-i18n="t055">C'est ma façon de concevoir un système d'information : <em>des racines profondes</em> — un modèle de données juste, une sécurité pensée dès le départ — et <em>la force</em> de tenir la charge quand l'usage grandit.</p>
+</div>
+</section>
+<section class="scene step" data-scene="journey">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t056">voyage <b>04 / 06</b> · git log --graph</p>
+<h2 data-i18n="t057">Bignona → Bambey → Dakar.</h2>
+<ol class="journey-list">
+<li><b data-i18n="t058">Bignona</b><span data-i18n="t059">Kasumay ! Les racines, en Casamance.</span></li>
+<li><b data-i18n="t060">Guédiawaye</b><span data-i18n="t061">Baccalauréat scientifique, 2020.</span></li>
+<li><b data-i18n="t062">Bambey</b><span data-i18n="t063">Licence puis Master SI à l'UADB · stage de recherche à l'ISRA/CNRA.</span></li>
+<li><b data-i18n="t064">Dakar</b><span data-i18n="t065">Ingénieur, aujourd'hui. La suite s'écrit ici.</span></li>
+</ol>
+</div>
+</section>
+<section class="scene step" data-scene="uadb" id="uadb">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t300">voyage <b>05 / 06</b> · jàng — apprendre</p>
+<h2 data-i18n="t301">Bambey, <span class="grad">l'université de terrain</span>.</h2>
+<p data-i18n="t302"><strong>Université Alioune Diop de Bambey</strong> — UFR Sciences Appliquées et Technologies de l'Information et de la Communication (SATIC), Département TIC. Une université implantée en plein Baol rural, dont la recherche part des préoccupations des populations locales.</p>
+<p data-i18n="t303">J'y ai suivi la <strong>Licence D2A</strong> puis le <strong>Master SI</strong> : deux branches d'un même parcours, qui ont fusionné dans un projet de terrain à l'ISRA, dans la même ville.</p>
+<p class="motto" data-i18n="t304">« L'Excellence est ma constance, l'Éthique ma vertu. »<small>Devise de l'UADB</small></p>
+<p class="hint mono" data-i18n="t305">↳ Le livre ouvert : <em>Présence Africaine</em>, la revue fondée par Alioune DIOP, parrain de l'université.</p>
+</div>
+</section>
+<section class="scene step" data-scene="dakar">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t066">voyage <b>06 / 06</b> · 14°41′N 17°26′W</p>
+<h2 data-i18n="t067">Dakar, <span class="grad">pointe de l'Afrique</span>.</h2>
+<p data-i18n="t068">La presqu'île du Cap-Vert, avec la Pointe des Almadies, le point le plus occidental du continent africain. Une ville tournée vers l'Atlantique et vers le monde.</p>
+<p data-i18n="t069">C'est ici que je construis : des systèmes qui partent de Dakar et parlent au reste du continent.</p>
+</div>
+</section>
+</div>
+<!-- ============ ISRA : DE LA RECHERCHE AU CHAMP ============ -->
+<section class="scene step" data-scene="field" id="isra">
+<div class="panel panel-left step-card reveal">
+<p class="mono path" data-i18n="t310">~/terrain $ <b>isra --mission</b></p>
+<h2 data-i18n="t311">De la recherche <span class="grad">au champ</span>.</h2>
+<p data-i18n="t312">L'<strong>ISRA</strong> — Institut Sénégalais de Recherches Agricoles, institution publique de référence depuis 1974 — a pour missions de <em>valoriser les résultats de la recherche</em> et de <em>transférer les connaissances</em> vers ceux qui produisent.</p>
+<p data-i18n="t313">Une semence sélectionnée au CNRA de Bambey traverse toute une chaîne avant d'arriver au champ. <strong>Sen Jiwu numérise ce parcours.</strong></p>
+<ul class="gen-legend mono">
+<li class="g1" data-i18n="t314">G0–G1 · sélectionneur</li>
+<li class="g2" data-i18n="t315">G2–G3 · UPSem CL</li>
+<li class="g3" data-i18n="t316">G4–R1 · multiplicateur</li>
+<li class="g4" data-i18n="t317">R2 · producteur</li>
+</ul>
+<p class="quote" data-i18n="t318">« Nourrir l'Afrique » commence par des semences traçables.</p>
+<p class="small muted" data-i18n="t319">Sen Jiwu s'inscrit dans l'objectif de sécurité alimentaire porté par l'ISRA. Slogan « Feeding Africa » : Banque africaine de développement, 2015. Carte : illustration des flux.</p>
+</div>
+</section>
+<!-- ============ SEN JIWU ============ -->
+<section class="scene solid" data-scene="project" id="senjiwu">
+<div class="wrap">
+<div class="sj-top">
+<header class="sec-head reveal">
+<p class="mono path" data-i18n="t070">~/projets $ <b>cat sen-jiwu/README.md</b></p>
+<div class="badge-row"><span class="badge sun" data-i18n="t071">★ Projet phare</span><span class="badge" data-i18n="t072">Mémoire de Master · ISRA/CNRA de Bambey · 2025–2026</span></div>
+<h2 data-i18n="t073">Sen Jiwu <span class="muted">— « Votre Semence »</span></h2>
+<p class="lead" data-i18n="t074">Une plateforme web de gestion intégrée et de traçabilité des semences agricoles, conçue pour l'Institut Sénégalais de Recherches Agricoles, qui suit chaque lot depuis le sélectionneur jusqu'au producteur.</p>
+</header>
+<figure class="sj-photo reveal tilt"><img alt="Toussaint GOMIS tenant son mémoire de Master sur la plateforme de gestion des semences agricoles" data-i18n-alt="a002" height="800" loading="lazy" src="toussaint-memoire.webp" width="600"/><figcaption class="mono" data-i18n="t075">Mémoire de Master · « Plateforme de gestion des semences agricoles » · 2025–2026</figcaption></figure>
+</div>
+<div class="kpis reveal">
+<div><b data-count="4">0</b><span data-i18n="t076">microservices<br/>Spring Boot</span></div>
+<div><b data-count="7">0</b><span data-i18n="t077">générations tracées<br/>G0 → R2</span></div>
+<div><b data-count="7">0</b><span data-i18n="t078">profils et<br/>droits d'accès</span></div>
+<div><b data-count="11">0</b><span data-i18n="t079">conteneurs<br/>Docker Compose</span></div>
+<div><b data-count="4">0</b><span data-i18n="t080">versions livrées<br/>mars → sept. 2026</span></div>
+</div>
+<div class="cols-3 reveal">
+<article class="card tilt">
+<p class="mono k" data-i18n="t081">01 · Le problème</p>
+<h3 data-i18n="t082">Des données éparpillées</h3>
+<p data-i18n="t083">Registres papier et fichiers Excel non connectés : impossible de reconstituer la filiation complète d'un lot, des stocks peu visibles, des statistiques difficiles à produire.</p>
+</article>
+<article class="card tilt">
+<p class="mono k" data-i18n="t084">02 · La démarche</p>
+<h3 data-i18n="t085">Le terrain d'abord</h3>
+<p data-i18n="t086">Design Science Research : entretiens avec les sélectionneurs, l'UPSem CL, la direction des semences, étude des documents métier et observation directe, puis un atelier de validation du cahier des charges.</p>
+</article>
+<article class="card tilt">
+<p class="mono k" data-i18n="t087">03 · La solution</p>
+<h3 data-i18n="t088">Un référentiel unique</h3>
+<p data-i18n="t089">Catalogue variétal, lots, stocks en journal immuable, transferts, commandes, cartographie Leaflet, messagerie interne et tableaux de bord pour la direction du CNRA.</p>
+</article>
+</div>
+<div class="lineage reveal">
+<div class="lin-head">
+<p class="mono k" data-i18n="t090">Traçabilité intergénérationnelle</p>
+<p class="muted small" data-i18n="t091">Chaque lot connaît ses parents : l'arbre généalogique se reconstitue en un clic.</p>
+</div>
+<div class="lin-track">
+<div class="lin-actors">
+<span class="a1" data-i18n="t092" style="--s:1;--e:3">Sélectionneur CNRA</span>
+<span class="a2" data-i18n="t093" style="--s:3;--e:5">UPSem CL</span>
+<span class="a3" data-i18n="t094" style="--s:5;--e:8">Multiplicateur agréé</span>
+</div>
+<div class="lin-nodes">
+<i data-i18n="t095">G0</i><i data-i18n="t096">G1</i><i data-i18n="t097">G2</i><i data-i18n="t098">G3</i><i data-i18n="t099">G4</i><i data-i18n="t100">R1</i><i data-i18n="t101">R2</i>
+<b class="seed"></b>
+</div>
+<p class="lin-end mono" data-i18n="t102">→ Producteur agricole / OP</p>
+</div>
+</div>
+<div class="values reveal">
+<div class="lin-head"><p class="mono k" data-i18n="t320">Valeurs de l'ISRA → choix techniques</p><p class="muted small" data-i18n="t321">Traduire les exigences d'une institution en architecture.</p></div>
+<div class="val-grid">
+<div class="val"><b data-i18n="t322">Transparence</b><i>→</i><span data-i18n="t323">Traçabilité complète des lots : la généalogie G0 → R2 est consultable par chaque acteur autorisé.</span></div>
+<div class="val"><b data-i18n="t324">Responsabilité</b><i>→</i><span data-i18n="t325">Journal immuable des stocks ; chaque action est horodatée avec l'identité de son auteur.</span></div>
+<div class="val"><b data-i18n="t326">Excellence</b><i>→</i><span data-i18n="t327">Design Science Research : un artefact conçu à partir du terrain, puis évalué par des tests fonctionnels.</span></div>
+</div>
+</div>
+<div class="arch reveal">
+<div class="arch-text">
+<p class="mono k" data-i18n="t103">Architecture</p>
+<h3 data-i18n="t104">Microservices guidés par le domaine</h3>
+<ul class="ticks">
+<li data-i18n="t105"><b>Domain-Driven Design</b> : quatre contextes délimités — catalogue, lots, stocks, commandes — et une architecture hexagonale par service.</li>
+<li data-i18n="t106"><b>Sécurité</b> : Keycloak, OAuth2/OIDC avec PKCE, API REST protégées par JWT, contrôle d'accès par rôles.</li>
+<li data-i18n="t107"><b>Événements</b> : Apache Kafka pour les lots, transferts et mouvements de stock.</li>
+<li data-i18n="t108"><b>Données</b> : PostgreSQL 16, un schéma par service, migrations versionnées avec Flyway.</li>
+<li data-i18n="t109"><b>Méthode</b> : Kanban sur Trello, Git/GitHub, quatre versions incrémentales.</li>
+</ul>
+</div>
+<svg aria-label="Schéma d'architecture de Sen Jiwu" class="arch-svg" role="img" viewbox="0 0 560 380">
+<defs>
+<lineargradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#00D68F"></stop><stop offset="1" stop-color="#5CE1E6"></stop></lineargradient>
+<marker id="ar" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0 8 4 0 8z" fill="#5CE1E6"></path></marker>
+</defs>
+<g class="flow" fill="none" stroke="#5CE1E6" stroke-opacity=".55" stroke-width="1.4">
+<path d="M280 62 V96" marker-end="url(#ar)"></path>
+<path d="M392 40 H452" marker-end="url(#ar)" stroke-dasharray="4 4"></path>
+<path d="M280 140 V160 H82 V188" marker-end="url(#ar)"></path><path d="M280 160 H212 V188"></path><path d="M280 160 H348 V188"></path><path d="M280 160 H478 V188" marker-end="url(#ar)"></path>
+<path d="M82 236 V292" marker-end="url(#ar)"></path><path d="M212 236 V292"></path><path d="M348 236 V292"></path><path d="M478 236 V292" marker-end="url(#ar)"></path>
+</g>
+<g class="flow-dash" fill="none" stroke="#FFC83D" stroke-dasharray="3 5" stroke-opacity=".7" stroke-width="1.4">
+<path d="M120 212 H174 M250 212 H310 M386 212 H440"></path>
+</g>
+<g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+<rect fill="#0E1430" height="46" rx="10" stroke="url(#ag)" width="224" x="168" y="16"></rect>
+<text fill="#EDEFF7" font-weight="700" x="280" y="36">seed-frontend</text><text fill="#8A90B2" x="280" y="52">React 18 · TypeScript · Vite</text>
+<rect fill="#0E1430" height="44" rx="10" stroke="#FF6B4A" width="96" x="452" y="18"></rect>
+<text fill="#EDEFF7" font-weight="700" x="500" y="37">Keycloak</text><text fill="#8A90B2" x="500" y="52">OIDC · PKCE</text>
+<rect fill="#0E1430" height="44" rx="10" stroke="#5CE1E6" stroke-opacity=".6" width="220" x="170" y="96"></rect>
+<text fill="#EDEFF7" font-weight="700" x="280" y="115">API REST · JWT</text><text fill="#8A90B2" x="280" y="130">Spring Security · RBAC</text>
+<g fill="#0E1430" stroke="#00D68F">
+<rect height="48" rx="10" width="96" x="34" y="188"></rect><rect height="48" rx="10" width="96" x="164" y="188"></rect><rect height="48" rx="10" width="96" x="300" y="188"></rect><rect height="48" rx="10" width="96" x="430" y="188"></rect>
+</g>
+<g fill="#EDEFF7" font-weight="700"><text x="82" y="210">catalogue</text><text x="212" y="210">lots</text><text x="348" y="210">stocks</text><text x="478" y="210">commandes</text></g>
+<g fill="#8A90B2" font-size="9.5"><text x="82" y="226">Java 21 · SB 3.3</text><text x="212" y="226">filiation G0→R2</text><text x="348" y="226">journal immuable</text><text x="478" y="226">flux G3 · R2</text></g>
+<rect fill="#0E1430" height="38" rx="10" stroke="#8A90B2" stroke-opacity=".5" width="492" x="34" y="292"></rect>
+<text fill="#EDEFF7" x="280" y="315">PostgreSQL 16 · un schéma par service · Flyway</text>
+<rect fill="rgba(255,200,61,.08)" height="28" rx="14" stroke="#FFC83D" stroke-opacity=".6" width="260" x="150" y="344"></rect>
+<text fill="#FFC83D" x="280" y="362">Apache Kafka · événements métier</text>
+</g>
+</svg>
+</div>
+<p class="honest reveal small" data-i18n="t110">Évaluation : prototype fonctionnel validé par des tests fonctionnels couvrant la centralisation des données, la traçabilité des lots, la dématérialisation des commandes et transferts, et le contrôle des accès par rôle.</p>
+</div>
+</section>
+<!-- ============ OTHER PROJECTS ============ -->
+<section class="scene solid" data-scene="projects" id="projets">
+<div class="wrap">
+<header class="sec-head reveal">
+<p class="mono path" data-i18n="t111">~/projets $ <b>ls -la</b></p>
+<h2 data-i18n="t112">Liggéey <span class="muted">— le travail</span></h2>
+<p class="lead" data-i18n="t113">Six autres projets, de la pipeline sécurisée à l'objet connecté.</p>
+</header>
+<article class="pipeline card reveal">
+<div class="pl-text">
+<p class="mono k" data-i18n="t114">DevNest Academy · juillet → septembre 2026</p>
+<h3 data-i18n="t115">Pipeline CI/CD DevSecOps — application « Gestion Employé »</h3>
+<p data-i18n="t116">Intégrer la sécurité à chaque étape du pipeline Jenkins, selon le principe du <em>shift left</em> : détecter les secrets, analyser le code, scanner les dépendances et les images, gérer les secrets dans un coffre, attaquer l'application déployée.</p>
+</div>
+<ol class="pl-stages mono">
+<li data-i18n="t117"><i>git</i>Checkout</li>
+<li data-i18n="t118"><i>🔑</i>Gitleaks<small>secrets</small></li>
+<li data-i18n="t119"><i>⚙</i>Build &amp; tests</li>
+<li data-i18n="t120"><i>◎</i>SonarQube<small>SAST · quality gate</small></li>
+<li data-i18n="t121"><i>⛨</i>Trivy<small>SCA · IaC · image</small></li>
+<li data-i18n="t122"><i>🐳</i>Docker</li>
+<li data-i18n="t123"><i>🔐</i>Vault<small>secrets</small></li>
+<li data-i18n="t124"><i>⚡</i>OWASP ZAP<small>DAST</small></li>
+</ol>
+</article>
+<div class="grid-proj">
+<article class="card tilt proj reveal">
+<div class="proj-ico">◈</div>
+<p class="mono k" data-i18n="t125">Intelligence artificielle</p>
+<h3 data-i18n="t126">Prédiction du prix d'une voiture</h3>
+<p data-i18n="t127">Modèle de Machine Learning qui estime le prix d'un véhicule à partir de ses caractéristiques, avec l'analyse de données qui l'accompagne.</p>
+<p class="tags"><span data-i18n="t128">ML</span><span data-i18n="t129">Python</span><span data-i18n="t130">Data</span></p>
+</article>
+<article class="card tilt proj reveal">
+<div class="proj-ico">≋</div>
+<p class="mono k" data-i18n="t131">IoT · agriculture</p>
+<h3 data-i18n="t132">Arrosage automatique intelligent</h3>
+<p data-i18n="t133">Irrigation pilotée par capteurs et contrôlable à distance : économiser l'eau là où elle est la plus précieuse.</p>
+<p class="tags"><span data-i18n="t134">IoT</span><span data-i18n="t135">Capteurs</span><span data-i18n="t136">Automatisation</span></p>
+</article>
+<article class="card tilt proj reveal">
+<div class="proj-ico">✚</div>
+<p class="mono k" data-i18n="t137">ERP · santé</p>
+<h3 data-i18n="t138">Module Odoo pour un centre de santé</h3>
+<p data-i18n="t139">Gestion globale d'un établissement médical dans l'écosystème Odoo.</p>
+<p class="tags"><span data-i18n="t140">Odoo</span><span data-i18n="t141">Python</span><span data-i18n="t142">ERP</span></p>
+</article>
+<article class="card tilt proj reveal">
+<div class="proj-ico">⬡</div>
+<p class="mono k" data-i18n="t143">Éducation · 3D</p>
+<h3 data-i18n="t144">Travaux pratiques virtuels en chimie et SVT</h3>
+<p data-i18n="t145">Outil pédagogique interactif avec modélisation 3D pour les collégiens et lycéens du Sénégal.</p>
+<p class="tags"><span data-i18n="t146">3D</span><span data-i18n="t147">Web</span><span data-i18n="t148">EdTech</span></p>
+</article>
+<article class="card tilt proj reveal">
+<div class="proj-ico">☁</div>
+<p class="mono k" data-i18n="t149">Infrastructure</p>
+<h3 data-i18n="t150">Serveur web sur le cloud et virtualisation</h3>
+<p data-i18n="t151">Serveur Ubuntu configuré pour héberger des applications web ; Windows Server 2019 virtualisé avec VMware ESXi.</p>
+<p class="tags"><span data-i18n="t152">Ubuntu</span><span data-i18n="t153">ESXi</span><span data-i18n="t154">Cloud</span></p>
+</article>
+<article class="card tilt proj reveal">
+<div class="proj-ico">☏</div>
+<p class="mono k" data-i18n="t155">Réseaux</p>
+<h3 data-i18n="t156">Serveur VoIP avec Asterisk</h3>
+<p data-i18n="t157">Communication gratuite sur le campus de l'université grâce à un serveur de téléphonie IP.</p>
+<p class="tags"><span data-i18n="t158">Asterisk</span><span data-i18n="t159">VoIP</span><span data-i18n="t160">Réseaux</span></p>
+</article>
+</div>
+</div>
+</section>
+<!-- ============ STACK ============ -->
+<section class="scene solid" data-scene="stack" id="stack">
+<div class="wrap">
+<header class="sec-head reveal">
+<p class="mono path" data-i18n="t161">~/toussaint $ <b>tree stack/</b></p>
+<h2 data-i18n="t162">Xam-xam <span class="muted">— le savoir</span></h2>
+<p class="lead" data-i18n="t163">Les technologies marquées <span class="sj">Sen Jiwu</span> ont été utilisées sur le projet de bout en bout.</p>
+</header>
+<div class="stack-grid">
+<div class="card stk reveal"><p class="mono k" data-i18n="t164">frontend/</p>
+<ul><li class="on" data-i18n="t165">React 18</li><li class="on" data-i18n="t166">TypeScript</li><li class="on" data-i18n="t167">Vite</li><li data-i18n="t168">Angular</li><li data-i18n="t169">Flutter</li><li class="on" data-i18n="t170">Leaflet</li></ul></div>
+<div class="card stk reveal"><p class="mono k" data-i18n="t171">backend/</p>
+<ul><li class="on" data-i18n="t172">Java 21</li><li class="on" data-i18n="t173">Spring Boot 3.3</li><li class="on" data-i18n="t174">Spring Security</li><li data-i18n="t175">Laravel</li><li data-i18n="t176">POO avancée</li><li class="on" data-i18n="t177">API REST</li></ul></div>
+<div class="card stk reveal"><p class="mono k" data-i18n="t178">data/</p>
+<ul><li class="on" data-i18n="t179">PostgreSQL 16</li><li class="on" data-i18n="t180">Flyway</li><li data-i18n="t181">Oracle</li><li data-i18n="t182">MySQL</li><li data-i18n="t183">MongoDB</li><li data-i18n="t184">Power BI · Tableau</li></ul></div>
+<div class="card stk reveal"><p class="mono k" data-i18n="t185">ia/</p>
+<ul><li data-i18n="t186">Machine Learning</li><li data-i18n="t187">Deep Learning</li><li data-i18n="t188">NLP</li><li data-i18n="t189">Analyse de données</li><li data-i18n="t190">Python</li></ul></div>
+<div class="card stk reveal"><p class="mono k" data-i18n="t191">devsecops/</p>
+<ul><li class="on" data-i18n="t192">Docker Compose</li><li class="on" data-i18n="t193">Apache Kafka</li><li class="on" data-i18n="t194">Keycloak</li><li data-i18n="t195">Jenkins</li><li data-i18n="t196">GitHub Actions</li><li data-i18n="t197">SonarQube · Trivy</li><li data-i18n="t198">Gitleaks · Vault · ZAP</li><li data-i18n="t199">Kubernetes</li></ul></div>
+<div class="card stk reveal"><p class="mono k" data-i18n="t200">methodes/</p>
+<ul><li class="on" data-i18n="t201">Domain-Driven Design</li><li class="on" data-i18n="t202">Archi. hexagonale</li><li class="on" data-i18n="t203">Kanban</li><li data-i18n="t204">Scrum</li><li class="on" data-i18n="t205">UML</li><li class="on" data-i18n="t206">Design Science Research</li></ul></div>
+</div>
+</div>
+</section>
+<!-- ============ TERMINAL ============ -->
+<section class="scene solid" data-scene="terminal" id="terminal">
+<div class="wrap narrow">
+<header class="sec-head reveal center">
+<p class="mono path" data-i18n="t207">~/toussaint $ <b>./interactive.sh</b></p>
+<h2 data-i18n="t208">Explorez en ligne de commande.</h2>
+<p class="lead" data-i18n="t209">Tapez <code>help</code>. Les développeurs trouveront quelques surprises.</p>
+</header>
+<div class="term reveal" id="term">
+<div class="term-bar"><i></i><i></i><i></i><span class="mono" data-i18n="t210">toussaint@dakar: ~</span></div>
+<div class="term-body mono" id="termBody"></div>
+<form class="term-in mono" id="termForm"><label data-i18n="t211" for="termInput">toussaint@dakar:~$</label><input aria-label="Commande du terminal" autocomplete="off" data-i18n-aria-label="a003" id="termInput" spellcheck="false"/></form>
+</div>
+</div>
+</section>
+<!-- ============ PARCOURS ============ -->
+<section class="scene solid" data-scene="parcours" id="parcours">
+<div class="wrap">
+<header class="sec-head reveal">
+<p class="mono path" data-i18n="t212">~/toussaint $ <b>git log --oneline --graph</b></p>
+<h2 data-i18n="t213">Jàng <span class="muted">— apprendre</span></h2>
+</header>
+<div class="gitlog">
+<div class="commit reveal"><i class="dot sun"></i><p class="mono hash" data-i18n="t214">a7f3e21 <span class="ref">HEAD → main</span></p>
+<h3 data-i18n="t215">Master en Systèmes d'Information</h3><p class="where" data-i18n="t216">Université Alioune Diop de Bambey · UFR SATIC · Département TIC · 2024 – 2026 · <a href="https://uadb.edu.sn/ufr-instituts/ufr-sciences-appliquees-et-technologies-de-linformation-et-de-la-communication">site de l'UFR ↗</a></p>
+<p data-i18n="t217">Génie logiciel, cloud et virtualisation, sécurité et audit, DevOps, business intelligence, big data, deep learning, NLP. Mémoire : <strong>Sen Jiwu</strong>, à l'ISRA/CNRA de Bambey.</p></div>
+<div class="commit reveal"><i class="dot"></i><p class="mono hash" data-i18n="t218">5c91b0d <span class="ref br">feat/devsecops</span></p>
+<h3 data-i18n="t219">Formation intensive DevOps &amp; DevSecOps</h3><p class="where" data-i18n="t220">DevNest Academy · 1<sup>er</sup> juillet – 30 septembre 2026 · 12 semaines</p>
+<p data-i18n="t221">Agile &amp; Scrum, Git &amp; GitHub, Docker, Jenkins, CI/CD, DevSecOps (Gitleaks, SonarQube, Trivy, Vault, OWASP ZAP). Attestation n° DNA-2026-007.</p></div>
+<div class="commit reveal"><i class="dot"></i><p class="mono hash" data-i18n="t222">e04d7aa <span class="ref br">research/isra</span></p>
+<h3 data-i18n="t223">Stage de recherche appliquée</h3><p class="where" data-i18n="t224">ISRA / CNRA de Bambey · 2025 – 2026</p>
+<p data-i18n="t225">Diagnostic de la chaîne semencière, cahier des charges présenté en atelier, conception et développement de Sen Jiwu de mars à septembre 2026.</p></div>
+<div class="commit reveal"><i class="dot"></i><p class="mono hash" data-i18n="t226">3b2c8f4 <span class="ref tag">v-licence</span></p>
+<h3 data-i18n="t227">Licence en Développement et Administration d'Applications</h3><p class="where" data-i18n="t228">UADB · UFR SATIC · Département TIC · 2021 – 2024 · mention Assez-Bien</p>
+<p data-i18n="t229">Programmation, bases de données, réseaux et systèmes, développement web et mobile.</p></div>
+<div class="commit reveal"><i class="dot"></i><p class="mono hash" data-i18n="t230">0000001 <span class="ref tag">init</span></p>
+<h3 data-i18n="t231">Baccalauréat série scientifique</h3><p class="where" data-i18n="t232">Lycée Seydina Limamou Laye, Guédiawaye · 2020</p></div>
+</div>
+<details class="parrain reveal">
+<summary data-i18n="t330">Notre parrain : <b>Alioune DIOP</b> (1910 – 1980)</summary>
+<p data-i18n="t331">Né à Saint-Louis, il fut un acteur majeur de l'émancipation des peuples noirs et un promoteur infatigable des cultures africaines. Il fonde la revue <em>Présence Africaine</em> en 1947, puis la maison d'édition du même nom ; il organise à la Sorbonne le premier Congrès des écrivains et artistes noirs (1956) et, avec Léopold Sédar Senghor, le premier Festival mondial des Arts nègres (1966). L'Université de Bambey porte son nom depuis 2011.</p>
+</details>
+<div class="lead-box reveal">
+<p class="mono k" data-i18n="t233">Leadership &amp; engagement</p>
+<div class="lead-grid">
+<div><b data-i18n="t234">Président</b><span data-i18n="t235">Cellule des Étudiants Catholiques de l'UADB · 2024 – 2026</span></div>
+<div><b data-i18n="t236">Vice-président</b><span data-i18n="t237">UFR Sciences Appliquées et TIC (SATIC) · 2024 – 2025</span></div>
+<div><b data-i18n="t238">Langues</b><span data-i18n="t239">Français courant · Anglais technique</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============ VISION ============ -->
+<section class="scene" data-scene="vision" id="vision">
+<div class="panel panel-left reveal">
+<p class="mono path" data-i18n="t240">~/futur $ <b>./ellieg --vision</b></p>
+<h2 data-i18n="t241">Ëllëg <span class="muted">— demain</span></h2>
+<p data-i18n="t242">L'IA change la façon dont on construit les systèmes d'information. Mon ambition est de la mettre au service de ce qui compte ici :</p>
+<ul class="vision-list">
+<li><b data-i18n="t243">Agriculture</b><span data-i18n="t244">Des données semencières fiables, puis des modèles qui aident à anticiper la demande et à suivre la qualité.</span></li>
+<li><b data-i18n="t245">Santé</b><span data-i18n="t246">Des parcours de soins numérisés, sûrs et interopérables.</span></li>
+<li><b data-i18n="t247">Éducation</b><span data-i18n="t248">Des laboratoires virtuels et des outils accessibles hors des grandes villes.</span></li>
+</ul>
+<p class="quote" data-i18n="t249">« Partir de Dakar, parler au monde. »</p>
+</div>
+</section>
+<!-- ============ CONTACT ============ -->
+<section class="scene" data-scene="contact" id="contact">
+<div class="panel panel-left contact reveal">
+<p class="mono path" data-i18n="t250">~/contact $ <b>jokkoo --now</b></p>
+<h2 data-i18n="t251">Construisons quelque chose <span class="grad">qui dure</span>.</h2>
+<p data-i18n="t252">Disponible pour un poste à temps plein, une mission ou une collaboration — à Dakar ou à distance.</p>
+<div class="c-list">
+<div class="c-row"><span class="mono k" data-i18n="t253">email</span><a data-i18n="t254" href="mailto:toussaint.gomis@uadb.edu.sn">toussaint.gomis@uadb.edu.sn</a><button data-copy="toussaint.gomis@uadb.edu.sn" data-i18n="t255">Copier</button></div>
+<div class="c-row"><span class="mono k" data-i18n="t256">tél.</span><a href="tel:+221777582871">+221 77 758 28 71</a><button data-copy="+221777582871" data-i18n="t257">Copier</button></div>
+<div class="c-row"><span class="mono k" data-i18n="t258">tél. 2</span><a href="tel:+221761848948">+221 76 184 89 48</a><button data-copy="+221761848948" data-i18n="t259">Copier</button></div>
+<div class="c-row"><span class="mono k" data-i18n="t260">github</span><a data-i18n="t261" href="https://github.com/toussaint432">github.com/toussaint432 ↗</a><button data-copy="https://github.com/toussaint432" data-i18n="t262">Copier</button></div>
+<div class="c-row"><span class="mono k" data-i18n="t263">linkedin</span><a data-i18n="t264" href="https://www.linkedin.com/in/toussaint-gomis-068097318">in/toussaint-gomis ↗</a><button data-copy="https://www.linkedin.com/in/toussaint-gomis-068097318" data-i18n="t265">Copier</button></div>
+<div class="c-row"><span class="mono k" data-i18n="t266">lieu</span><span data-i18n="t267">Dakar, Sénégal</span></div>
+</div>
+</div>
+<footer class="foot">
+<div class="tissu"></div>
+<p data-i18n="t268"><svg viewbox="0 0 64 64"><use href="#logo"></use></svg> Jërëjëf — merci de votre visite. © 2026 Toussaint GOMIS · Conçu à Dakar.</p>
+<p class="mono small" data-i18n="t269"><a href="https://github.com/toussaint432">GitHub</a> · <a href="https://www.linkedin.com/in/toussaint-gomis-068097318">LinkedIn</a> · <a href="mailto:toussaint.gomis@uadb.edu.sn">Email</a></p>
+<p class="mono small muted" data-i18n="t270">Cartes : Natural Earth · Rendu : Three.js</p>
+</footer>
+</section>
+</main>
+<!-- ============ GUIDE JIWU ============ -->
+<aside aria-label="Guide du portfolio" data-i18n-aria-label="a004" id="guide">
+<div class="bubble" id="bubble"><p id="bubbleText"></p>
+<div class="bubble-actions"><button data-i18n="t271" id="openChat">Poser une question</button><button aria-label="Masquer la bulle" data-i18n="t272" data-i18n-aria-label="a005" id="muteGuide">×</button></div>
+</div>
+<canvas data-i18n-title="a006" height="210" id="guideCanvas" title="Jiwu, votre guide" width="180"></canvas>
+<div class="guide-name mono" data-i18n="t273">Jiwu<small>guide</small></div>
+</aside>
+<div hidden="" id="chat">
+<div class="chat-head"><div><b data-i18n="t274">Jiwu</b><span class="mono small" id="chatMode">assistant du portfolio</span></div><button aria-label="Fermer" data-i18n="t275" data-i18n-aria-label="a007" id="closeChat">×</button></div>
+<div class="chat-body" id="chatBody"></div>
+<div class="chat-chips" id="chatChips"></div>
+<form class="chat-in" id="chatForm"><input autocomplete="off" data-i18n-placeholder="a008" id="chatInput" placeholder="Ex. : Qui est Toussaint ? Pourquoi le recruter ?"/><button>→</button></form>
+</div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geo.js"></script>
+<script src="i18n.js"></script>
+<script src="jiwu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
